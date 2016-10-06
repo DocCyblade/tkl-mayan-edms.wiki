@@ -1,3 +1,6 @@
+=========
+Work in progress - unstable
+=========
 Starting Source Taken from:
 https://mayan.readthedocs.io/en/latest/topics/deploying.html
 
@@ -6,9 +9,7 @@ Posted here for my use in getting a TKL up and running, and will make changes to
 
 ***
 
-=========
-Deploying MayanEDMS on TKL
-=========
+
 
 Install on base install of TKL PostgreSQL v14.1
 ===============
