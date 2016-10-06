@@ -7,10 +7,10 @@ Posted here for my use in getting a TKL up and running, and will make changes to
 ***
 
 =========
-Deploying
+Deploying MayanEDMS on TKL
 =========
 
-OS "bare metal"
+Install on base install of TKL PostgreSQL v14.1
 ===============
 
 Like other Django based projects Mayan EDMS can be deployed in a wide variety
@@ -18,11 +18,12 @@ of ways. The method provided below is only a bare minimum example.
 These instructions are independent of the instructions mentioned in the
 :doc:`installation` chapter but assume you have already made a test install to
 test the compatibility of your operating system. These instruction are for
-Ubuntu 15.04.
+TKL PostgreSQL v14.1
 
-Switch to superuser::
+Stop/disable all web services (otherwise nginx will not install):
+    
+    service lighted stop
 
-    sudo -i
 
 Install all system dependencies::
 
