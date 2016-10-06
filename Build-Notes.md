@@ -1,0 +1,1 @@
+This page is used as my notes for building the appliance.
