@@ -1,17 +1,17 @@
 =========
-Work in progress - unstable
-=========
 Starting Source Taken from:
 https://mayan.readthedocs.io/en/latest/topics/deploying.html
 
+
+Posted here for my use in getting a TKL up and running
+
 ***
 
-Install on base install of TKL PostgreSQL v14.1
+
+Install on TKL PostgreSQL v14.1
 ===============
 
 These instruction are for TKL PostgreSQL v14.1. MayanEDMS is a Django Web Framework Application written in python
-
-***
 
 Additional Software Needed for MayanEDMS
 
@@ -35,13 +35,21 @@ Additional Software Needed for MayanEDMS
 	* Very Fast Web Server / Reverse Proxy
 	* More info: http://nginx.org/en/
 
-* Redis (Used as a message broker)
+* Celery (Job Queue)
+	* Celery is an asynchronous task queue/job queue based on distributed message passing
+	* More Info: http://www.celeryproject.org	
+
+* Redis (Used as a backend for Celery)
 	* Redis is an open source (BSD licensed), in-memory data structure store, used as database, cache and message broker.
 	* More Info: http://redis.io
 
 * Supervisor (Process monitoring)
-	* Used to supervise running processes, and restart them if they quit.
+	* Supervisor is a client/server system that allows its users to control a number of processes on UNIX-like operating systems
 	* More Info: http://supervisord.org/introduction.html
+
+* PoastgreSQL (Backend Database)
+	* PostgreSQL is a powerful, open source object-relational database system.
+	* More Info: https://www.postgresql.org/about/
 
 
 ***
@@ -56,7 +64,15 @@ Install all system dependencies::
     apt-get install nginx supervisor redis-server postgresql \
     libpq-dev libjpeg-dev libmagic1 libpng-dev libreoffice \
     libtiff-dev gcc ghostscript gpgv python-dev python-virtualenv \
-    tesseract-ocr unpaper poppler-utils -y
+    tesseract-ocr unpaper poppler-utils python-pip -y
+
+
+Upgrade python-virtualenv:: (Not sure why, but virtualenv does not work until you upgrade it)
+
+    pip install --upgrade virtualenv
+
+
+***
 
 Change to the directory where the project will be deployed::
 
@@ -78,10 +94,13 @@ Install the Python client for PostgreSQL, Redis, and uWSGI::
 
     pip install psycopg2 redis uwsgi
 
+***
+
 Create the database for the installation::
 
-    sudo -u postgres createuser -P mayan  (provide password)
-    sudo -u postgres createdb -O mayan mayan
+    createuser -P mayan  (provide password)
+    createdb -O mayan mayan
+
 
 Create the directory for the log files::
 
@@ -118,6 +137,8 @@ Append the following to the ``mayan/settings/local.py`` file, paying attention t
 Migrate the database or initialize the project::
 
     mayan-edms.py initialsetup
+
+***
 
 Disable the default NGINX site::
 
@@ -173,6 +194,8 @@ Enable the NGINX site for Mayan EDMS::
 
     ln -s /etc/nginx/sites-available/mayan /etc/nginx/sites-enabled/
 
+***
+
 Create the supervisor file for the uWSGI process, ``/etc/supervisor/conf.d/mayan-uwsgi.conf``::
 
     [program:mayan-uwsgi]
@@ -211,13 +234,19 @@ Create the supervisor file for the Celery worker, ``/etc/supervisor/conf.d/mayan
     killasgroup = true
     priority = 998
 
+***
+
 Collect the static files::
 
     mayan-edms.py collectstatic --noinput
 
+***
+
 Make the installation directory readable and writable by the webserver user::
 
     chown www-data:www-data /usr/share/mayan-edms -R
+
+***
 
 Restart the services::
 
