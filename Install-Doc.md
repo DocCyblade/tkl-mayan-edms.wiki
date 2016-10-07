@@ -54,6 +54,11 @@ Additional Software Needed for MayanEDMS
 
 ***
 
+At this point, it is assumed that you have a running default settings TurnKey Linux PostgreSQL v14.1 appliance 
+
+***
+
+
 Stop/disable all web services (otherwise nginx will not install):
     
     service lighted stop
@@ -252,3 +257,8 @@ Restart the services::
 
     /etc/init.d/nginx restart
     /etc/init.d/supervisor restart
+    
+    
+***
+
+You should now be able to login with your browser at `http://your-ip-here`
