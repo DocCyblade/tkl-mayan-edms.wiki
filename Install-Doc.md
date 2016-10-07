@@ -4,22 +4,47 @@ Work in progress - unstable
 Starting Source Taken from:
 https://mayan.readthedocs.io/en/latest/topics/deploying.html
 
-
-Posted here for my use in getting a TKL up and running, and will make changes to this to document what is different to get it installed on TKL 14.1
-
 ***
-
-
 
 Install on base install of TKL PostgreSQL v14.1
 ===============
 
-Like other Django based projects Mayan EDMS can be deployed in a wide variety
-of ways. The method provided below is only a bare minimum example.
-These instructions are independent of the instructions mentioned in the
-:doc:`installation` chapter but assume you have already made a test install to
-test the compatibility of your operating system. These instruction are for
-TKL PostgreSQL v14.1
+These instruction are for TKL PostgreSQL v14.1. MayanEDMS is a Django Web Framework Application written in python
+
+***
+
+Additional Software Needed for MayanEDMS
+
+* PIP (Used to install MayanEDMS and other requirements)
+	* The PyPA recommended tool for installing Python packages.
+	* More Info: https://pip.pypa.io/en/stable/
+
+* Virtualenv (Used to install MayanEDMS in an isolated environment)
+	* virtualenv is a tool to create isolated Python environments.
+	* More Info: https://virtualenv.pypa.io/en/stable/
+
+* Django (Python Web Framework that MayanEDMS is built on)
+	* Django is a high-level Python Web framework that encourages rapid development and clean, pragmatic design.
+	* More Info: https://www.djangoproject.com
+	
+* uWSGI (Application stack that connects the MayanEDMS Django python framework to Nginx)
+	* The uWSGI project aims at developing a full stack for building hosting services.
+	* More Info: https://uwsgi-docs.readthedocs.io/en/latest/
+
+* Nginx (Used to host the application)
+	* Very Fast Web Server / Reverse Proxy
+	* More info: http://nginx.org/en/
+
+* Redis (Used as a message broker)
+	* Redis is an open source (BSD licensed), in-memory data structure store, used as database, cache and message broker.
+	* More Info: http://redis.io
+
+* Supervisor (Process monitoring)
+	* Used to supervise running processes, and restart them if they quit.
+	* More Info: http://supervisord.org/introduction.html
+
+
+***
 
 Stop/disable all web services (otherwise nginx will not install):
     
